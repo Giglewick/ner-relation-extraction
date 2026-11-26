@@ -1,0 +1,26 @@
+diff --git a/entity/models.py b/entity/models.py
+index 77008bc..53ac4c8 100644
+--- a/entity/models.py
++++ b/entity/models.py
+@@ -178,15 +178,17 @@ class EntityModel():
+ 
+     def move_model_to_cuda(self):
+         if not torch.cuda.is_available():
+-            logger.error('No CUDA found!')
+-            exit(-1)
++            logger.warning('No CUDA found! Using CPU.')
++            self._model_device = 'cpu'
++            return
++
+         logger.info('Moving to CUDA...')
+         self._model_device = 'cuda'
+         self.bert_model.cuda()
+-        logger.info('# GPUs = %d'%(torch.cuda.device_count()))
++        logger.info('# GPUs = %d' % (torch.cuda.device_count()))
+         if torch.cuda.device_count() > 1:
+             self.bert_model = torch.nn.DataParallel(self.bert_model)
+-
++    
+     def _get_input_tensors(self, tokens, spans, spans_ner_label):
+         start2idx = []
+         end2idx = []

@@ -1,0 +1,13 @@
+model,intervention,relation_tp,relation_fn,relation_fp,rel_f1_percent
+PURE,Baseline,469,505,485,48.65
+PURE,Boundary,536,438,415,55.69
+PURE,Boundary + Type,500,474,457,51.79
+PURE,Type,472,502,487,48.84
+PURE,Missing,556,418,586,52.55
+PURE,Spurious,469,505,316,53.33
+SpERT,Baseline,494,480,406,52.72
+SpERT,Boundary,550,424,348,58.76
+SpERT,Boundary + Type,504,470,393,53.87
+SpERT,Type,494,480,406,52.72
+SpERT,Missing,565,409,496,55.53
+SpERT,Spurious,494,480,280,56.52

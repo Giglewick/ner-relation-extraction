@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Modellgewichte
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Lokale Dateien
+.DS_Store
+README_backup.md
